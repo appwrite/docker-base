@@ -1,6 +1,6 @@
 # Pin php:8.5-alpine by multi-arch index digest. Bump with:
 #   docker buildx imagetools inspect php:8.5-alpine | head -2
-ARG BASE_IMAGE="php:8.5-alpine@sha256:b3ef44e3c43f8fc0d0deca8ae318f4e4a9b8eb1809617b66e09c915fcaad04c8"
+ARG BASE_IMAGE="php:8.5-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db"
 
 FROM $BASE_IMAGE AS trusted-base
 
@@ -17,16 +17,16 @@ FROM trusted-base AS compile
 ENV \
     PHP_BROTLI_VERSION="0.21.1" \
     PHP_BROTLI_COMMIT="eaa63da67ae9ae7bbb5afbb52a185703bad70389" \
-    PHP_MAXMINDDB_VERSION="v1.14.0" \
-    PHP_MAXMINDDB_COMMIT="f3c92f68b3bec42a9aa780368399e03dc6b91e89" \
-    PHP_MONGODB_VERSION="2.5.5" \
-    PHP_MONGODB_COMMIT="515d38e6bf97dcbe57ae4af6e284bee964d787dd" \
+    PHP_MAXMINDDB_VERSION="v1.15.0" \
+    PHP_MAXMINDDB_COMMIT="135915ad1ce99520fccfebb8f4ce53cf848dcc78" \
+    PHP_MONGODB_VERSION="2.5.9" \
+    PHP_MONGODB_COMMIT="d9e47712cfe29cab0fed2523cefca71751dd7a9c" \
     PHP_PROTOBUF_VERSION="5.36.2" \
     PHP_PROTOBUF_CHECKSUM="f0a17c67de29df0fb0e5215a381df9b155125e1ace6252dd617bf16b4194dd5b" \
     PHP_REDIS_VERSION="6.3.0" \
     PHP_REDIS_COMMIT="df4fab2de7fc327c54c94a13af2b9542e4fbd720" \
-    PHP_SWOOLE_VERSION="v0.1.7" \
-    PHP_SWOOLE_COMMIT="2eadb0e1b4dc6cde067d8ebeac5c0edac5056924" \
+    PHP_SWOOLE_VERSION="v0.1.8" \
+    PHP_SWOOLE_COMMIT="eab33d0045ecc54246d3b0a4ccf7573d382f75b2" \
     PHP_YAML_VERSION="2.3.0" \
     PHP_YAML_COMMIT="c1f0d8ba5ef3884846261bbdb91c2ab0b07db44c"
 
@@ -209,8 +209,8 @@ RUN \
 FROM golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS entire
 
 ENV \
-    ENTIRE_CLI_VERSION="v0.12.2" \
-    ENTIRE_CLI_COMMIT="c4f103d8dfed1f1549db9b2c793f2d7e10f65eb8" \
+    ENTIRE_CLI_VERSION="v0.13.5" \
+    ENTIRE_CLI_COMMIT="fe0b711fc297a353ba073358854b9d6f8d054f0a" \
     ENTIRE_CLI_X_NET_VERSION="v0.62.0"
 
 RUN \
