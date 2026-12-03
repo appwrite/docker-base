@@ -25,8 +25,8 @@ ENV \
     PHP_PROTOBUF_CHECKSUM="f0a17c67de29df0fb0e5215a381df9b155125e1ace6252dd617bf16b4194dd5b" \
     PHP_REDIS_VERSION="6.3.0" \
     PHP_REDIS_COMMIT="df4fab2de7fc327c54c94a13af2b9542e4fbd720" \
-    PHP_SWOOLE_VERSION="v0.1.7" \
-    PHP_SWOOLE_COMMIT="2eadb0e1b4dc6cde067d8ebeac5c0edac5056924" \
+    PHP_SWOOLE_VERSION="v0.2.0" \
+    PHP_SWOOLE_COMMIT="33cf2a7f1e8e4812c0e7e1e0487921ad59f8b9af" \
     PHP_YAML_VERSION="2.3.0" \
     PHP_YAML_COMMIT="c1f0d8ba5ef3884846261bbdb91c2ab0b07db44c"
 
@@ -174,9 +174,9 @@ RUN docker-php-ext-configure gd \
       /artifacts/pdo_pgsql.so \
       /artifacts/sockets.so
 
-# Swoole is appwrite-labs/swoole-rs: Swoole v6.2.6's PHP extension rewritten in
+# Swoole is appwrite-labs/swoole-rs: Swoole v6.3.0's PHP extension rewritten in
 # Rust and built by Cargo, so PHP_SWOOLE_VERSION is a swoole-rs release while
-# the extension reports 6.2.6. Brotli, zstd, OpenSSL and sockets are built in;
+# the extension reports 6.3.0. Brotli, zstd, OpenSSL and sockets are built in;
 # the --configure switches are the rest of upstream's. Built without --stdext:
 # stdext registers user opcode handlers, which makes opcache's JIT refuse to
 # enable in downstream images. rust-toolchain.toml in the source picks Rust.

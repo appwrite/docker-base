@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Version 2.6.2
+
+### Change
+
+* Update swoole-rs to v0.2.0, targeting Swoole v6.3.0 compatibility (up from v6.2.6). Adds bounded protocol and decompression allocations (HTTP/1, HTTP/2, WebSocket, multipart, Brotli, zstd, Redis, c-ares), security fixes for HTTP/2 static GET allocation, duplicate `Content-Length` smuggling and shared Table locking, deadline-based coroutine waits, and moves the remaining PDO SQLite/Firebird and `proc_open` code into Rust and native hooks.
+
 ## Version 2.6.0
 
 ### Remove
