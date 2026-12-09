@@ -5,6 +5,7 @@
 ### Fix
 
 * Require sqlite-libs 3.54.1-r0, which fixes ten SQLite CVEs: CVE-2026-119373, CVE-2026-119374 and CVE-2026-119379 (high: heap overflow and code execution through FTS5 and session changesets), CVE-2026-119371, CVE-2026-119372, CVE-2026-119375, CVE-2026-119376, CVE-2026-119378 and CVE-2026-119591 (medium: denial of service and WAL information disclosure), and CVE-2026-119377 (low: authorization bypass through `USING` in joins). 2.6.3 shipped 3.53.4-r0.
+* Build `git-remote-entire` with Go 1.27.5 and golang.org/x/net v0.64.0, which fix CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053 in the Go standard library and x/net.
 
 ## Version 2.6.2
 

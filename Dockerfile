@@ -206,12 +206,12 @@ RUN \
 # resolved from lets go stamp that version into the build info, as upstream's
 # tag build does; scanners read it to decide which advisories apply.
 # Go 1.27.3 also rejects the compromised eMudhra intermediates in crypto/x509.
-FROM golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS entire
+FROM golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS entire
 
 ENV \
     ENTIRE_CLI_VERSION="v0.13.6" \
     ENTIRE_CLI_COMMIT="da4cfa5ec7695444558666644ab5ff78f96f3649" \
-    ENTIRE_CLI_X_NET_VERSION="v0.62.0"
+    ENTIRE_CLI_X_NET_VERSION="v0.64.0"
 
 RUN \
   apk add --no-cache git 'ca-certificates>=20261020-r0' 'ca-certificates-bundle>=20261020-r0' && \
