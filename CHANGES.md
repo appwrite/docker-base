@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Version 2.6.5
+
+### Fix
+
+* Require python3 3.14.11-r0 (pulled in by certbot), which fixes CVE-2026-115791 (high). 2.6.4 shipped 3.14.10-r2.
+
 ## Version 2.6.4
 
 ### Fix

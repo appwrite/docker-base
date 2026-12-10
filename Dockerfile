@@ -254,6 +254,7 @@ RUN apk update && \
     'libexpat>=2.11.0-r0' \
     'libcurl>=8.22.0' \
     'sqlite-libs>=3.54.1-r0' \
+    'python3>=3.14.11-r0' \
     libgomp \
     libheif \
     libheif-aom \
