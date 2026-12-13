@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Version 2.7.0
+
+### Add
+
+* The `msgpack` extension (PECL msgpack 3.0.1, pinned by commit and tracked by the weekly updater), for the MessagePack cache codec in `utopia-php/cache` that Appwrite's PHP and Rust services will share in place of igbinary (appwrite/appwrite#17059). Nothing selects it yet. Its ini defaults are kept: `msgpack.php_only=1`, which that codec requires so `stdClass` survives a round trip. Every other ini value is unchanged, `session.serialize_handler` included (`php`), and `igbinary` stays installed.
+
 ## Version 2.6.5
 
 ### Fix

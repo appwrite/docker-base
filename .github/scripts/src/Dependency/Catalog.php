@@ -49,6 +49,12 @@ final readonly class Catalog
                 new Git('https://github.com/mongodb/mongo-php-driver.git'),
             ),
             new Dependency(
+                'msgpack',
+                'PHP_MSGPACK_VERSION',
+                'PHP_MSGPACK_COMMIT',
+                new Git('https://github.com/msgpack/msgpack-php.git'),
+            ),
+            new Dependency(
                 'protobuf',
                 'PHP_PROTOBUF_VERSION',
                 'PHP_PROTOBUF_CHECKSUM',

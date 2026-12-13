@@ -41,8 +41,8 @@ final class ArchitectureTest extends TestCase
         );
         self::assertSame(
             [
-                'bytes' => 7490,
-                'sha256' => 'cc6e38c9859a00663fd00522ad0093c2bfbccfef42d756a69721a9b2c69758a5',
+                'bytes' => 8081,
+                'sha256' => '053cb2afdf8e0e3fa653be4dd2ac9dcf995a21212db5af963b118541996cbd86',
             ],
             $equivalence['deterministic'] ?? null,
         );
