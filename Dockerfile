@@ -21,6 +21,8 @@ ENV \
     PHP_MAXMINDDB_COMMIT="135915ad1ce99520fccfebb8f4ce53cf848dcc78" \
     PHP_MONGODB_VERSION="2.5.10" \
     PHP_MONGODB_COMMIT="be688b63c298c0e58b92675b3bf77748dd6b349a" \
+    PHP_MSGPACK_VERSION="v3.0.1" \
+    PHP_MSGPACK_COMMIT="e0a661605ac03459909f66802bc83a3ba16cc9da" \
     PHP_PROTOBUF_VERSION="5.36.2" \
     PHP_PROTOBUF_CHECKSUM="f0a17c67de29df0fb0e5215a381df9b155125e1ace6252dd617bf16b4194dd5b" \
     PHP_REDIS_VERSION="6.3.0" \
@@ -77,6 +79,21 @@ RUN \
   make -j"$(nproc)" && make install && \
   cp $(php-config --extension-dir)/redis.so /artifacts/ && \
   strip /artifacts/redis.so
+
+# MessagePack, for the cache codec PHP and Rust share (utopia-php/cache
+# Codec\MessagePack). Nothing selects it yet; its ini defaults, php_only=1
+# included, are what that codec expects.
+FROM compile AS msgpack
+RUN \
+  git init msgpack && \
+  cd msgpack && \
+  git fetch --depth 1 https://github.com/msgpack/msgpack-php.git $PHP_MSGPACK_COMMIT && \
+  git checkout FETCH_HEAD && \
+  phpize && \
+  ./configure && \
+  make -j"$(nproc)" && make install && \
+  cp $(php-config --extension-dir)/msgpack.so /artifacts/ && \
+  strip /artifacts/msgpack.so
 
 FROM compile AS yaml
 RUN \
@@ -278,6 +295,7 @@ COPY --from=brotli   /artifacts/ /tmp/exts/
 COPY --from=igbinary /artifacts/ /tmp/exts/
 COPY --from=maxmind  /artifacts/ /tmp/exts/
 COPY --from=mongodb  /artifacts/ /tmp/exts/
+COPY --from=msgpack  /artifacts/ /tmp/exts/
 COPY --from=protobuf /artifacts/ /tmp/exts/
 COPY --from=redis    /artifacts/ /tmp/exts/
 COPY --from=swoole   /artifacts/ /tmp/exts/
@@ -292,6 +310,7 @@ RUN cp /tmp/exts/*.so $(php-config --extension-dir)/ && \
       intl \
       maxminddb \
       mongodb \
+      msgpack \
       pdo_mysql \
       pdo_pgsql \
       protobuf \

@@ -70,6 +70,7 @@ commandTests:
       - libxml
       - maxminddb
       - mbstring
+      - msgpack
       - mysqlnd
       - openssl
       - pcre
@@ -98,6 +99,14 @@ commandTests:
       - xmlwriter
       - yaml
       - zlib
+  - name: 'msgpack keeps PHP objects (php_only), for the shared cache codec'
+    command: "php"
+    args: ["-r", 'echo ini_get("msgpack.php_only"), " ", get_class(msgpack_unpack(msgpack_pack(new stdClass)));']
+    expectedOutput: ["^1 stdClass$"]
+  - name: 'msgpack leaves the session serializer as it was'
+    command: "php"
+    args: ["-r", 'echo ini_get("session.serialize_handler");']
+    expectedOutput: ["^php$"]
   - name: 'PECL zstd, lz4 and snappy absent'
     command: "php"
     args: ["-m"]
