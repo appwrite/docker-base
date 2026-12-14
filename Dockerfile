@@ -1,6 +1,6 @@
 # Pin php:8.5-alpine by multi-arch index digest. Bump with:
 #   docker buildx imagetools inspect php:8.5-alpine | head -2
-ARG BASE_IMAGE="php:8.5-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db"
+ARG BASE_IMAGE="php:8.5-alpine@sha256:4ed2b01b67270546ce31cb7db717cc2c9e838d3119f7720a7d38d68758bab86b"
 
 FROM $BASE_IMAGE AS trusted-base
 
@@ -23,8 +23,8 @@ ENV \
     PHP_MONGODB_COMMIT="be688b63c298c0e58b92675b3bf77748dd6b349a" \
     PHP_MSGPACK_VERSION="v3.0.1" \
     PHP_MSGPACK_COMMIT="e0a661605ac03459909f66802bc83a3ba16cc9da" \
-    PHP_PROTOBUF_VERSION="5.36.2" \
-    PHP_PROTOBUF_CHECKSUM="f0a17c67de29df0fb0e5215a381df9b155125e1ace6252dd617bf16b4194dd5b" \
+    PHP_PROTOBUF_VERSION="5.37.0" \
+    PHP_PROTOBUF_CHECKSUM="e22f2710dd60bbdf0083d19ce7e377e22ed0bb6f720a2f688e4e94ab2cfed032" \
     PHP_REDIS_VERSION="6.3.0" \
     PHP_REDIS_COMMIT="df4fab2de7fc327c54c94a13af2b9542e4fbd720" \
     PHP_SWOOLE_VERSION="v0.2.0" \
@@ -226,8 +226,8 @@ RUN \
 FROM golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS entire
 
 ENV \
-    ENTIRE_CLI_VERSION="v0.13.6" \
-    ENTIRE_CLI_COMMIT="da4cfa5ec7695444558666644ab5ff78f96f3649" \
+    ENTIRE_CLI_VERSION="v0.14.0" \
+    ENTIRE_CLI_COMMIT="f8ab5d00ed29a84cb88430c053cd253ec1aeb2ba" \
     ENTIRE_CLI_X_NET_VERSION="v0.64.0"
 
 RUN \
