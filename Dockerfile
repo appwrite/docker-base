@@ -1,6 +1,6 @@
 # Pin php:8.5-alpine by multi-arch index digest. Bump with:
 #   docker buildx imagetools inspect php:8.5-alpine | head -2
-ARG BASE_IMAGE="php:8.5-alpine@sha256:b9d7db51a2b83c41420ba04de0b90e6078d4b6440e5cc480fc4dc51b18e0b6db"
+ARG BASE_IMAGE="php:8.5-alpine@sha256:6c91b2082b673d8e62d91922c01b41f3fe5821dd41b8331a4fec0b6aec2ea54d"
 
 FROM $BASE_IMAGE AS trusted-base
 

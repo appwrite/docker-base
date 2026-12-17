@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Version 2.7.2
+
+### Fix
+
+* Build on PHP 8.5.14, the 2026-12-17 security release (15 advisories, including CVE-2026-150691 in the OPcache JIT and CVE-2026-150690 in the shared OPcache). The pin stays on Alpine 3.24, so PHP is the only change.
+
 ## Version 2.7.0
 
 ### Add
