@@ -259,6 +259,7 @@ RUN apk update && \
   apk upgrade --no-cache && \
   apk add --no-cache \
     brotli \
+    'busybox>=1.37.0-r35' \
     c-ares \
     certbot \
     freetype \

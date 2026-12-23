@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Version 2.7.4
+
+### Fix
+
+* Require busybox 1.37.0-r35, which fixes CVE-2026-124747 (high), CVE-2026-38755 and CVE-2025-60876. The arm64 image of 2.7.3 shipped 1.37.0-r32; its amd64 image already had r35.
+
 ## Version 2.7.2
 
 ### Fix
